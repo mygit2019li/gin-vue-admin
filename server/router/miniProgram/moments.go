@@ -31,5 +31,6 @@ func (s *MomentsRouter) InitMomentsRouter(Router *gin.RouterGroup, PublicRouter 
 	}
 	{
 		publicMomentsRouter.GET("publicList", momentsApi.PublicMomentsList)
+		publicMomentsRouter.POST("count", momentsApi.ReportCount)
 	}
 }

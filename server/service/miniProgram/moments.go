@@ -4,6 +4,7 @@ import (
 	"github.com/flipped-aurora/gin-vue-admin/server/global"
 	"github.com/flipped-aurora/gin-vue-admin/server/model/miniProgram"
 	"github.com/flipped-aurora/gin-vue-admin/server/model/common/request"
+	"gorm.io/gorm"
 )
 
 type MomentsService struct{}
@@ -65,6 +66,22 @@ func (s *MomentsService) GetCopywritingList(info request.PageInfo, categoryId ui
 type MomentsPublicResponse struct {
 	Category miniProgram.MomentsCategory   `json:"category"`
 	Items    []miniProgram.MomentsCopywriting `json:"items"`
+}
+
+// IncrCount 原子递增阅读数或下载数。type: view | download
+func (s *MomentsService) IncrCount(id uint, countType string) error {
+	column := ""
+	switch countType {
+	case "view":
+		column = "view_count"
+	case "download":
+		column = "download_count"
+	default:
+		return gorm.ErrInvalidField
+	}
+	return global.GVA_DB.Model(&miniProgram.MomentsCopywriting{}).
+		Where("id = ?", id).
+		UpdateColumn(column, gorm.Expr(column+" + 1")).Error
 }
 
 func (s *MomentsService) GetPublicMomentsList() (res []MomentsPublicResponse, err error) {

@@ -107,6 +107,27 @@ func (api *MomentsApi) GetCopywritingList(c *gin.Context) {
 	}
 }
 
+// CountRequest 计数上报请求
+type CountRequest struct {
+	ID   uint   `json:"id"`
+	Type string `json:"type"`
+}
+
+// ReportCount 阅读数/下载数上报：POST /moments/count  body {id, type}
+func (api *MomentsApi) ReportCount(c *gin.Context) {
+	var req CountRequest
+	if err := c.ShouldBindJSON(&req); err != nil || req.ID == 0 || (req.Type != "view" && req.Type != "download") {
+		response.FailWithMessage("参数错误", c)
+		return
+	}
+	if err := momentsService.IncrCount(req.ID, req.Type); err != nil {
+		global.GVA_LOG.Error("计数失败!", zap.Error(err))
+		response.FailWithMessage("计数失败", c)
+		return
+	}
+	response.OkWithMessage("成功", c)
+}
+
 func (api *MomentsApi) PublicMomentsList(c *gin.Context) {
 	if list, err := momentsService.GetPublicMomentsList(); err != nil {
 		global.GVA_LOG.Error("获取失败!", zap.Error(err))
