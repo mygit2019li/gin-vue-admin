@@ -31,6 +31,7 @@ func (s *MomentsRouter) InitMomentsRouter(Router *gin.RouterGroup, PublicRouter 
 	}
 	{
 		publicMomentsRouter.GET("publicList", momentsApi.PublicMomentsList)
+		publicMomentsRouter.GET("search", middleware.MiniAppLimit(), middleware.MiniAppSign(), momentsApi.PublicMomentsSearch)
 		publicMomentsRouter.POST("count", momentsApi.ReportCount)
 	}
 }

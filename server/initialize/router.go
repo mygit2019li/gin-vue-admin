@@ -41,6 +41,9 @@ func Routers() *gin.Engine {
 
 	Router := gin.New()
 	Router.Use(gin.Recovery())
+	// 只信任本机与私网段反代，ClientIP 才能从 X-Forwarded-For 正确取到真实用户 IP。
+	// 不配置的话 gin 默认信任所有来源，攻击者可伪造 X-Forwarded-For 绕过 IP 限流。
+	Router.SetTrustedProxies([]string{"127.0.0.1", "::1", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"})
 	if global.GVA_CONFIG.System.Env != "public" {
 		Router.Use(gin.Logger())
 	}

@@ -136,3 +136,14 @@ func (api *MomentsApi) PublicMomentsList(c *gin.Context) {
 		response.OkWithData(gin.H{"list": list}, c)
 	}
 }
+
+// PublicMomentsSearch 小程序文案搜索：GET /moments/search?keyword=xxx
+func (api *MomentsApi) PublicMomentsSearch(c *gin.Context) {
+	keyword := c.Query("keyword")
+	if list, err := momentsService.SearchPublicMoments(keyword); err != nil {
+		global.GVA_LOG.Error("搜索失败!", zap.Error(err))
+		response.FailWithMessage("搜索失败", c)
+	} else {
+		response.OkWithData(gin.H{"list": list}, c)
+	}
+}

@@ -27,6 +27,9 @@ type Server struct {
 
 	Excel Excel `mapstructure:"excel" json:"excel" yaml:"excel"`
 
+	// 小程序公开接口验签
+	MiniApp MiniApp `mapstructure:"mini-app" json:"mini-app" yaml:"mini-app"`
+
 	// 跨域配置
 	Cors CORS `mapstructure:"cors" json:"cors" yaml:"cors"`
 }

@@ -218,3 +218,7 @@ cors:
       allow-methods: GET, POST
       expose-headers: Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers, Content-Type
       allow-credentials: true # 布尔值
+# 小程序公开接口验签
+mini-app:
+    sign-secret: '4aaf4645c063a4c09c9f101fcf989da24ad7b383a0f280a908936f0913a3278d'
+    sign-expire: 300
