@@ -5,6 +5,7 @@ import (
 	"github.com/flipped-aurora/gin-vue-admin/server/global"
 	"github.com/flipped-aurora/gin-vue-admin/server/middleware"
 	"github.com/flipped-aurora/gin-vue-admin/server/router"
+	"github.com/flipped-aurora/gin-vue-admin/server/service"
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
@@ -104,6 +105,9 @@ func Routers() *gin.Engine {
 		exampleRouter.InitFileUploadAndDownloadRouter(PrivateGroup) // 文件上传下载功能路由
 		miniProgramRouter.InitBannerRouter(PrivateGroup, PublicGroup)
 		miniProgramRouter.InitMomentsRouter(PrivateGroup, PublicGroup)
+		miniProgramRouter.InitFeedbackRouter(PrivateGroup, PublicGroup)
+		// 反馈墙：public.json 缺失时按现有 inbox 数据补一份
+		service.ServiceGroupApp.MiniProgramServiceGroup.FeedbackService.EnsurePublic()
 	}
 
 	global.GVA_LOG.Info("router register success")

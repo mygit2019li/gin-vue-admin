@@ -1,0 +1,4 @@
+/*! 
+ Build based on gin-vue-admin 
+ Time : 1798035091000 */
+import{o as a,c as s,d as e,a as t,w as l,f as o,k as r,i as u,j as i,E as n}from"./087AC4D233B64EB0index.fca07ab1.js";/* empty css                               *//* empty css                              */import{_ as m}from"./087AC4D233B64EB0warningBar.ffe11915.js";import{l as p}from"./087AC4D233B64EB0autoCode.850d3256.js";const c={class:"p-5 bg-white"},d={class:"flex items-center gap-3"},B={__name:"pubPlug",setup(B){const f=r(""),C=async()=>{const a=await p({plugName:f.value});0===a.code&&u.success(a.msg)};return(r,u)=>{const p=i,B=n;return a(),s("div",c,[e(m,{title:"目前只支持标准插件（通过插件模板生成的标准目录插件），非标准插件请自行打包"}),t("div",d,[e(p,{modelValue:f.value,"onUpdate:modelValue":u[0]||(u[0]=a=>f.value=a),placeholder:"插件模板处填写的【插件名】"},null,8,["modelValue"]),e(B,{type:"primary",onClick:C},{default:l(()=>[...u[1]||(u[1]=[o("打包插件",-1)])]),_:1})])])}}};export{B as default};

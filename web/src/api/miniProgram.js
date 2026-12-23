@@ -128,3 +128,33 @@ export const getCopywritingList = (params) => {
         params
     })
 }
+
+// ===== 反馈墙管理 =====
+export const getFeedbackList = () => {
+    return service({
+        url: '/feedback/list',
+        method: 'get'
+    })
+}
+
+export const saveFeedback = (data) => {
+    return service({
+        url: '/feedback/save',
+        method: 'post',
+        data
+    })
+}
+
+export const getFeedbackNotices = () => {
+    return service({ url: '/feedback/notices', method: 'get' })
+}
+export const addFeedbackNotice = (data) => {
+    return service({ url: '/feedback/addNotice', method: 'post', data })
+}
+export const deleteFeedbackNotice = (data) => {
+    return service({ url: '/feedback/deleteNotice', method: 'post', data })
+}
+// 删除反馈：scope=item 删整条（含回答）/ scope=answer 只删回答
+export const deleteFeedback = (data) => {
+    return service({ url: '/feedback/delete', method: 'post', data })
+}

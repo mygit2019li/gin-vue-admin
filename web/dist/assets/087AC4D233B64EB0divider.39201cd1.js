@@ -1,0 +1,4 @@
+/*! 
+ Build based on gin-vue-admin 
+ Time : 1798035091000 */
+import{q as e,a3 as t,v as s,x as a,o as r,c as i,n as o,D as l,I as n,e as d,F as c,A as v,J as u}from"./087AC4D233B64EB0index.fca07ab1.js";const p=u(s({name:"ElDivider",__name:"divider",props:e({direction:{type:String,values:["horizontal","vertical"],default:"horizontal"},contentPosition:{type:String,values:["left","center","right"],default:"center"},borderStyle:{type:t(String),default:"solid"}}),setup(e){const t=e,s=a("divider"),u=v(()=>s.cssVar({"border-style":t.borderStyle}));return(t,a)=>(r(),i("div",{class:o([l(s).b(),l(s).m(e.direction)]),style:c(u.value),role:"separator"},[t.$slots.default&&"vertical"!==e.direction?(r(),i("div",{key:0,class:o([l(s).e("text"),l(s).is(e.contentPosition)])},[n(t.$slots,"default")],2)):d("v-if",!0)],6))}}));export{p as E};
