@@ -61,6 +61,13 @@
           <el-table :data="copywritingList" style="width: 100%" row-key="ID">
             <el-table-column align="left" label="排序" prop="sort" width="80" />
             <el-table-column align="left" label="文案内容" prop="text" min-width="200" show-overflow-tooltip />
+            <el-table-column align="left" label="标签" min-width="140" show-overflow-tooltip>
+              <template #default="scope">
+                <template v-if="scope.row.tags">
+                  <el-tag v-for="t in scope.row.tags.split(',')" :key="t" size="small" class="cp-tag">{{ t }}</el-tag>
+                </template>
+              </template>
+            </el-table-column>
             <el-table-column align="left" label="图片预览" width="320">
               <template #default="scope">
                 <div class="table-images-grid">
@@ -152,6 +159,20 @@
         </el-form-item>
         <el-form-item label="文案内容">
           <el-input v-model="cpForm.text" type="textarea" :rows="4" placeholder="请输入朋友圈文案" />
+        </el-form-item>
+        <el-form-item label="搜索标签">
+          <el-select
+            v-model="cpFormTags"
+            multiple
+            filterable
+            allow-create
+            default-first-option
+            :reserve-keyword="false"
+            placeholder="输入标签后回车，如：生日快乐、爸爸、早安"
+            style="width: 100%"
+          >
+          </el-select>
+          <div class="tags-tip">标签参与小程序搜索匹配：图片里有文字但文案正文没写到的词，加在这里就能被搜到</div>
         </el-form-item>
         <el-form-item label="图片">
           <div class="image-list">
@@ -334,7 +355,8 @@ const updateCategoryStatus = async(row) => {
 const cpDialogVisible = ref(false)
 const gridVisible = ref(false)
 const cpType = ref('create')
-const cpForm = ref({ categoryId: undefined, text: '', images: '[]', sort: 0 })
+const cpForm = ref({ categoryId: undefined, text: '', tags: '', images: '[]', sort: 0 })
+const cpFormTags = ref([])
 const cpFormImages = ref([])
 const dragIndex = ref(null)
 
@@ -359,7 +381,8 @@ const previewGrid = () => {
 
 const openCopywritingDialog = () => {
   cpType.value = 'create'
-  cpForm.value = { categoryId: categories.value[0]?.ID, text: '', images: '[]', sort: 0 }
+  cpForm.value = { categoryId: categories.value[0]?.ID, text: '', tags: '', images: '[]', sort: 0 }
+  cpFormTags.value = []
   cpFormImages.value = []
   cpDialogVisible.value = true
 }
@@ -367,6 +390,7 @@ const openCopywritingDialog = () => {
 const editCopywritingAction = (row) => {
   cpType.value = 'update'
   cpForm.value = { ...row }
+  cpFormTags.value = row.tags ? row.tags.split(',').filter(Boolean) : []
   cpFormImages.value = row.images ? JSON.parse(row.images) : []
   cpDialogVisible.value = true
 }
@@ -394,6 +418,7 @@ const deleteCopywritingAction = async(row) => {
 
 const enterCopywritingDialog = async() => {
   cpForm.value.images = JSON.stringify(cpFormImages.value)
+  cpForm.value.tags = cpFormTags.value.join(',')
   let res
   if (cpType.value === 'create') {
     res = await createCopywriting(cpForm.value)
@@ -451,6 +476,15 @@ const updateCopywritingStatus = async(row) => {
 .image-tip {
   font-size: 12px;
   color: #909399;
+}
+.tags-tip {
+  font-size: 12px;
+  color: #909399;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.cp-tag {
+  margin-right: 4px;
 }
 
 .nine-grid {
